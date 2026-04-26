@@ -1,0 +1,49 @@
+{
+  "summary": "Frontend-only smoke + integration test of Vertex landing page on desktop (1920x1080) and mobile (390x844). All required data-testid selectors are present and rendering correctly. Hero copy/CTAs, navbar, live-prices marquee (CoinGecko fetch succeeded - real prices shown e.g. BTC $78,100), features (initial state Smart Wallet visible), how-it-works, stats, testimonials, CTA form (valid email path produces success toast), footer, and scroll progress all render. Navbar link click correctly scrolls to anchor (Markets click -> scrollY=1080). Scroll progress bar's scaleX grows on scroll. Found a couple of minor issues listed below. No JS errors occurred during full top-to-bottom scroll (only a single non-fatal framer-motion warning).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "Navbar (mobile)",
+        "issue": "On viewport 390x844 the mobile toggle button (data-testid='navbar-mobile-toggle') is rendered outside the visible viewport horizontally. Playwright reported 'element is outside of the viewport' on click despite is_visible=true. Root cause: navbar uses w-[94%] max-w-6xl + an always-visible 'Connect wallet' btn-primary which is too wide on small screens, pushing the toggle past the right edge. Recommend hiding 'Connect wallet' below sm (e.g. add 'hidden sm:inline-flex' or shrink padding/label on mobile).",
+        "selector": "[data-testid='navbar-mobile-toggle']",
+        "priority": "MEDIUM"
+      },
+      {
+        "component": "CTA form",
+        "issue": "Custom 'Please enter a valid email' error toast is unreachable because the native HTML5 type=email validation blocks form submission before the onSubmit handler runs. So the explicit error branch in CTA.jsx (lines 20-23) is dead code. Either change input type to 'text' (and rely entirely on JS validation) or accept the native browser bubble and remove the error-toast branch. Valid path works correctly (success toast shown).",
+        "selector": "[data-testid='cta-email-input']",
+        "priority": "LOW"
+      }
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {
+        "screen": "Console (all viewports)",
+        "issues": [
+          "Framer Motion warning: 'Please ensure that the container has a non-static position, like relative, fixed, or absolute to ensure scroll offset is calculated correctly.' Triggered by one of the useScroll({ target: ref }) calls (Hero or CTA). Hero <section> already has 'relative' class via min-h-[100svh] but the section uses 'relative' from inline; CTA <section> is 'relative'. Investigate which ref's parent stack lacks a positioned ancestor — most likely benign but worth silencing."
+        ]
+      }
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Fix mobile navbar overflow: hide 'Connect wallet' below sm breakpoint OR shrink it so the navbar-mobile-toggle remains within the viewport on 390px width.",
+    "Remove dead invalid-email branch in CTA.jsx OR change input type to 'text' so the custom error toast can fire.",
+    "Investigate framer-motion 'non-static position' console warning emitted on initial load."
+  ],
+  "critical_code_review_comments": [
+    "LivePrices: useEffect polls CoinGecko every 30s; consider clearing interval correctly on unmount (already handled with mounted flag + clearInterval — good).",
+    "CTA email validation is too lenient (only checks '@'). Consider a proper regex like /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.",
+    "Features.jsx — Math.floor(self.progress * total) at progress=1 gives 3 (out of bounds) but Math.min clamps to 2 — fine, but using Math.min(total - 1, Math.floor(progress * total)) twice is redundant; clean.",
+    "HowItWorks: distance computed once in useEffect but invalidateOnRefresh:true is set on scrollTrigger only; the gsap.to() animation captures the initial distance. Consider recomputing distance on resize via ScrollTrigger.refresh listener for truly resize-safe behavior.",
+    "Footer social <a href='#'> with no rel/target — minor SEO/UX nit."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (no backend)", "frontend": "~92%"},
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "All 41 required data-testid selectors confirmed present. CoinGecko fetch worked end-to-end (BTC tile rendered live $78,100). Navbar Markets link scroll worked. Scroll progress works. Features scroll-telling could not be conclusively verified from the playwright run because target scroll-positions were computed from a stale bounding_box (the section's box.y was -627 due to prior scroll). Recommend re-checking feature-image opacity transitions by absolute pixel scroll inside features-section's known offsetTop. Initial state is correct (image-0 opacity=1, others 0). On mobile (390x844) the navbar-mobile-toggle is technically rendered but outside the viewport horizontally — needs responsive fix before the mobile menu can be opened by users with narrow viewports.",
+  "rca of the issue": "Mobile navbar toggle out-of-viewport: The navbar container is w-[94%] max-w-6xl and renders three trailing elements at md-: 'Sign in' (hidden sm:inline-flex), 'Connect wallet' (always visible, btn-primary px-4 md:px-5), and the toggle (md:hidden). On 390px width, w-[94%] ~= 366px. With logo + 'Connect wallet' (~150px) + toggle (~36px) plus internal padding (px-4 = 32px) totals ~250-260px which should fit, but Playwright still reports the toggle's box outside the viewport — suggesting the navbar's right edge is pushed past the right viewport boundary, possibly because of the -translate-x-1/2 with w-[94%] giving a small overhang on certain rendering. Mitigation: add 'hidden sm:inline-flex' to 'Connect wallet' OR reduce its label/padding on mobile."
+}
