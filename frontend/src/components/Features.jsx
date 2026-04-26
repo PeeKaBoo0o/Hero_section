@@ -95,7 +95,7 @@ export default function Features() {
             id="features"
             ref={sectionRef}
             data-testid="features-section"
-            className="relative z-10 lg:h-[300vh]"
+            className="relative z-10 lg:h-[200vh]"
         >
             {/* Mobile: stacked cards (no pinning) */}
             <div className="lg:hidden py-20 px-6">
