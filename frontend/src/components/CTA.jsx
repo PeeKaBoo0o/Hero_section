@@ -17,7 +17,8 @@ export default function CTA() {
 
     const submit = (e) => {
         e.preventDefault();
-        if (!email || !email.includes("@")) {
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!re.test(email.trim())) {
             toast.error("Please enter a valid email.");
             return;
         }
@@ -70,7 +71,9 @@ export default function CTA() {
                             className="mt-8 flex flex-col sm:flex-row gap-3 max-w-lg"
                         >
                             <input
-                                type="email"
+                                type="text"
+                                inputMode="email"
+                                autoComplete="email"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                                 placeholder="you@firm.com"

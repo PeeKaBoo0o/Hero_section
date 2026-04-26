@@ -66,7 +66,7 @@ export default function Navbar() {
                     <a
                         href="#cta"
                         data-testid="navbar-connect-wallet"
-                        className="btn-primary inline-flex items-center gap-2 px-4 md:px-5 py-2 md:py-2.5 rounded-full text-sm"
+                        className="btn-primary hidden sm:inline-flex items-center gap-2 px-4 md:px-5 py-2 md:py-2.5 rounded-full text-sm"
                     >
                         Connect wallet
                     </a>
@@ -100,6 +100,14 @@ export default function Navbar() {
                             {l.label}
                         </a>
                     ))}
+                    <a
+                        href="#cta"
+                        onClick={() => setOpen(false)}
+                        data-testid="navbar-mobile-connect-wallet"
+                        className="btn-primary mt-2 inline-flex items-center justify-center px-4 py-2.5 rounded-2xl text-sm"
+                    >
+                        Connect wallet
+                    </a>
                 </motion.div>
             )}
         </motion.header>
