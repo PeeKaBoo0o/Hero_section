@@ -1,0 +1,114 @@
+{
+  "theme": "dark",
+  "archetype": "Premium Crypto / Playful Isometric (Hybrid 5 & 7)",
+  "colors": {
+    "background": "#0B0A0F",
+    "surface": "#161423",
+    "surface_glass": "rgba(255, 255, 255, 0.03)",
+    "border": "rgba(255, 255, 255, 0.08)",
+    "primary": "#FF5B22",
+    "secondary": "#00D2D3",
+    "accent_gradient": "linear-gradient(135deg, #D926A9 0%, #FF5B22 50%, #00D2D3 100%)",
+    "text_primary": "#FFFFFF",
+    "text_secondary": "#94A3B8"
+  },
+  "typography": {
+    "heading_font": "Unbounded",
+    "body_font": "Outfit",
+    "h1": "text-5xl md:text-6xl+ tracking-tighter font-bold",
+    "h2": "text-4xl md:text-5xl tracking-tight font-semibold",
+    "h3": "text-2xl md:text-3xl tracking-tight font-medium",
+    "body": "text-base md:text-lg leading-relaxed text-slate-400"
+  },
+  "layout_spacing": {
+    "section_padding": "py-24 md:py-32",
+    "container": "max-w-7xl mx-auto px-6 md:px-12",
+    "grid_bento": "grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8"
+  },
+  "motion_choreography": {
+    "hero": "Mouse-interactive parallax. 3D objects float and react to cursor movement (opposite direction using Framer Motion). On scroll down, use GSAP ScrollTrigger to scale down the hero and fade it out.",
+    "live_prices": "Continuous horizontal marquee. Subtle neon glow on ticker symbols (BTC, ETH, SOL).",
+    "features_scroll_telling": "GSAP ScrollTrigger pin. Left column (text) stays pinned while right column (3D cards/images) scrolls up. Opacity of left-side text updates as corresponding image enters viewport.",
+    "how_it_works": "Horizontal scroll narrative triggered by vertical scroll. Container is pinned, inner flex row translates horizontally.",
+    "stats": "Framer motion animate values from 0 to target when in view. Large gradient text for numbers."
+  },
+  "component_rules": {
+    "buttons": "Rounded-full, high contrast. Primary CTA uses the 'accent_gradient' background with white text and a subtle inner shadow. Hover state scales up 1.05x.",
+    "cards": "Glassmorphism: backdrop-blur-2xl, bg-white/5, border border-white/10. Corner radius xl or 2xl. Inner padding p-8.",
+    "navbar": "Sticky, floating pill shape. top-6 left-1/2 -translate-x-1/2 w-[90%] max-w-5xl glassmorphism z-50."
+  },
+  "image_urls": {
+    "logo": {
+      "url": "https://customer-assets.emergentagent.com/job_scroll-tale-3d/artifacts/54wlyduo_vertex-sphere.png",
+      "description": "Vertex Multi-color rainbow swirl 3D sphere logo"
+    },
+    "hero_reference": {
+      "url": "https://customer-assets.emergentagent.com/job_78c337b8-09b8-4983-a356-62ee1a4fdf2f/artifacts/3cxe6kcj_istockphoto-1319716730-612x612.jpg",
+      "description": "Vibe reference: Gold bitcoin coins on dark background"
+    },
+    "hero_floating_objects": [
+      {
+        "url": "https://images.unsplash.com/photo-1642239817349-3e1cf98817a5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjh8MHwxfHNlYXJjaHwxfHwzZCUyMGNyeXB0b2N1cnJlbmN5JTIwaXNvbWV0cmljfGVufDB8fHx8MTc3NzIxNDYwM3ww&ixlib=rb-4.1.0&q=85",
+        "description": "3D Bitcoin symbol for hero parallax"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1687463221020-b8769b32c622?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHwzfHwzZCUyMGFic3RyYWN0JTIwc2hhcGVzJTIwZGFya3xlbnwwfHx8fDE3NzcyMTQ2MDN8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Abstract blue/green 3D shape for hero parallax"
+      }
+    ],
+    "feature_illustrations": [
+      {
+        "url": "https://images.pexels.com/photos/8494447/pexels-photo-8494447.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Wallet feature: Geometric 3D render blue cube"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1639916909400-40d53a2edd72?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjh8MHwxfHNlYXJjaHwyfHwzZCUyMGNyeXB0b2N1cnJlbmN5JTIwaXNvbWV0cmljfGVufDB8fHx8MTc3NzIxNDYwM3ww&ixlib=rb-4.1.0&q=85",
+        "description": "Trade feature: Blue background 3D render symbol"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1642354984167-a060fac63084?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjh8MHwxfHNlYXJjaHw0fHwzZCUyMGNyeXB0b2N1cnJlbmN5JTIwaXNvbWV0cmljfGVufDB8fHx8MTc3NzIxNDYwM3ww&ixlib=rb-4.1.0&q=85",
+        "description": "Stake feature: Cubes with bitcoin symbols"
+      }
+    ],
+    "how_it_works_illustrations": [
+      {
+        "url": "https://images.unsplash.com/photo-1687093777245-bc60c636ddf0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHw0fHwzZCUyMGFic3RyYWN0JTIwc2hhcGVzJTIwZGFya3xlbnwwfHx8fDE3NzcyMTQ2MDN8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Step 1: Abstract curved shape"
+      },
+      {
+        "url": "https://images.pexels.com/photos/8830900/pexels-photo-8830900.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Step 2: 3D render hand flipping Bitcoin"
+      },
+      {
+        "url": "https://images.pexels.com/photos/29652327/pexels-photo-29652327.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Step 3: Abstract stylized 3D form"
+      }
+    ],
+    "testimonial_avatars": [
+      {
+        "url": "https://images.unsplash.com/photo-1758691737646-79dbce8e25fb?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzN8MHwxfHNlYXJjaHwzfHx5b3VuZyUyMHRlY2glMjBwZXJzb24lMjBwb3J0cmFpdCUyMHNtaWxpbmd8ZW58MHx8fHwxNzc3MjE0NTk2fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Testimonial user 1"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1749700332185-937075b81f46?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzN8MHwxfHNlYXJjaHwyfHx5b3VuZyUyMHRlY2glMjBwZXJzb24lMjBwb3J0cmFpdCUyMHNtaWxpbmd8ZW58MHx8fHwxNzc3MjE0NTk2fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Testimonial user 2"
+      },
+      {
+        "url": "https://images.pexels.com/photos/9383914/pexels-photo-9383914.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Testimonial user 3"
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Use Tailwind CSS for all styling. Import Unbounded and Outfit from Google Fonts.",
+    "Implement mouse-interactive parallax in the hero section using Framer Motion (useMouse, useTransform).",
+    "Build the 'How It Works' section using GSAP ScrollTrigger to pin the container and translate the content horizontally.",
+    "Build the 'Features' section as a scroll-telling block: pin the text on one side and cycle through 3D feature images on the other using GSAP.",
+    "Use 'react-fast-marquee' or CSS for the Live Prices ticker. Wire up CoinGecko API for real-time prices.",
+    "Incorporate Lottie animations (lottie-react) if needed for smaller inline 2D motion.",
+    "Follow 'Glassmorphism' principles for cards and nav: backgrounds mostly transparent (bg-white/5) with backdrop-blur-xl and subtle border-white/10.",
+    "For the primary CTA (e.g., Connect Wallet), apply the 'accent_gradient' to make it pop.",
+    "All interactive elements MUST have data-testid attributes.",
+    "Use ONLY the image URLs provided in this JSON. No placeholders."
+  ]
+}
